@@ -1,0 +1,334 @@
+/* Game Header */
+.game-header {
+    background: var(--surface-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 16px var(--shadow-color);
+    text-align: center;
+}
+
+.game-header h2 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.game-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.stat {
+    text-align: center;
+    background: linear-gradient(135deg, var(--background-color), var(--surface-color));
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    min-width: 100px;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Game Container */
+.game-container {
+    background: var(--surface-color);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px var(--shadow-color);
+}
+
+.game-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+#difficulty-select {
+    padding: 10px 16px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--surface-color);
+    color: var(--text-primary);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#difficulty-select:hover {
+    border-color: var(--primary-color);
+}
+
+/* Game Area */
+.game-area {
+    position: relative;
+    background: linear-gradient(135deg, var(--background-color), var(--surface-color));
+    border-radius: 12px;
+    padding: 1rem;
+    border: 2px solid var(--border-color);
+    overflow: hidden;
+}
+
+.tiles-track {
+    position: relative;
+    height: 400px;
+    background: linear-gradient(to bottom, 
+        transparent 0%, 
+        var(--border-color) 95%, 
+        var(--primary-color) 95%, 
+        var(--primary-color) 100%
+    );
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+/* Game Tiles */
+.game-tile {
+    position: absolute;
+    width: 60px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 600;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 12px rgba(67, 97, 238, 0.3);
+    transition: all 0.1s ease;
+    cursor: pointer;
+}
+
+.game-tile:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(67, 97, 238, 0.4);
+}
+
+.game-tile.hit {
+    background: linear-gradient(135deg, var(--success-color), #27ae60);
+    animation: tileHit 0.3s ease;
+}
+
+.game-tile.missed {
+    background: linear-gradient(135deg, var(--danger-color), #c0392b);
+    animation: tileMiss 0.3s ease;
+}
+
+@keyframes tileHit {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(0.8); opacity: 0; }
+}
+
+@keyframes tileMiss {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+    100% { transform: translateX(0); opacity: 0; }
+}
+
+/* Game Keyboard */
+.game-keyboard {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding: 1rem;
+    background: var(--surface-color);
+    border-radius: 8px;
+}
+
+.game-key {
+    width: 50px;
+    height: 60px;
+    background: var(--key-white);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.1s ease;
+    box-shadow: 0 2px 4px var(--shadow-color);
+}
+
+.game-key:hover {
+    background: var(--key-white-active);
+    transform: translateY(-2px);
+}
+
+.game-key.active {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(2px);
+    box-shadow: 0 1px 2px var(--shadow-color);
+}
+
+/* Hit Effects */
+.hit-effect {
+    position: absolute;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--success-color);
+    pointer-events: none;
+    z-index: 100;
+    animation: hitFloat 1s ease-out forwards;
+}
+
+.hit-effect.perfect {
+    color: var(--warning-color);
+    font-size: 1.5rem;
+}
+
+@keyframes hitFloat {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-50px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Game Over Modal */
+.game-over-modal {
+    text-align: center;
+}
+
+.game-over-modal h3 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1.5rem;
+}
+
+.game-stats-final {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-final {
+    background: var(--background-color);
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.stat-final span {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.stat-final strong {
+    display: block;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* Difficulty Specific Styles */
+.game-area.easy .game-tile {
+    width: 80px;
+    height: 100px;
+}
+
+.game-area.hard .game-tile {
+    width: 50px;
+    height: 70px;
+}
+
+.game-area.expert .game-tile {
+    width: 40px;
+    height: 60px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .game-stats {
+        gap: 1rem;
+    }
+    
+    .stat {
+        min-width: 80px;
+        padding: 0.8rem 1rem;
+    }
+    
+    .stat-value {
+        font-size: 1.2rem;
+    }
+    
+    .tiles-track {
+        height: 300px;
+    }
+    
+    .game-tile {
+        width: 50px;
+        height: 70px;
+    }
+    
+    .game-key {
+        width: 40px;
+        height: 50px;
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-container {
+        padding: 1rem;
+    }
+    
+    .game-controls {
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    
+    .tiles-track {
+        height: 250px;
+    }
+    
+    .game-tile {
+        width: 40px;
+        height: 60px;
+        font-size: 1rem;
+    }
+    
+    .game-key {
+        width: 35px;
+        height: 45px;
+        font-size: 0.8rem;
+    }
+    
+    .game-keyboard {
+        gap: 6px;
+    }
+}

@@ -1,0 +1,409 @@
+/* Learn Module Styles */
+.learn-header {
+    background: var(--surface-color);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 16px var(--shadow-color);
+}
+
+.learn-header h2 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.progress-tracker {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.progress-bar {
+    flex: 1;
+    height: 8px;
+    background: var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    transition: width 0.5s ease;
+}
+
+.progress-tracker span {
+    font-weight: 600;
+    color: var(--text-primary);
+    min-width: 80px;
+}
+
+/* Learn Container */
+.learn-container {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 2rem;
+    background: var(--surface-color);
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px var(--shadow-color);
+}
+
+/* Lessons Sidebar */
+.lessons-sidebar {
+    background: var(--background-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid var(--border-color);
+}
+
+.lessons-sidebar h3 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.lessons-list {
+    list-style: none;
+}
+
+.lesson-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.lesson-item:hover {
+    background: var(--surface-color);
+    border-color: var(--border-color);
+}
+
+.lesson-item.active {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.lesson-item.active i {
+    color: white;
+}
+
+.lesson-item i {
+    color: var(--primary-color);
+    font-size: 1.1rem;
+    width: 20px;
+}
+
+.lesson-item span {
+    font-weight: 500;
+}
+
+/* Lesson Content */
+.lesson-content {
+    background: var(--background-color);
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+}
+
+.lesson-view h3 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.lesson-view p {
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    line-height: 1.7;
+}
+
+/* Lesson Progress */
+.lesson-progress {
+    background: var(--surface-color);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+}
+
+.lesson-progress .progress-bar {
+    height: 6px;
+    margin-bottom: 0.5rem;
+}
+
+.lesson-progress span {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* Exercise Area */
+.exercise-area {
+    background: var(--surface-color);
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid var(--border-color);
+}
+
+.exercise-area h4 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.exercise-prompt {
+    background: var(--background-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+}
+
+.exercise-prompt p {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+}
+
+/* Key Guide */
+.key-guide-container {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.guide-key {
+    width: 60px;
+    height: 80px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: 2px solid var(--border-color);
+    position: relative;
+}
+
+.guide-key.white {
+    background: var(--key-white);
+    color: var(--text-primary);
+}
+
+.guide-key.black {
+    background: var(--key-black);
+    color: white;
+}
+
+.guide-key.active {
+    border-color: var(--warning-color);
+    box-shadow: 0 0 15px var(--warning-color);
+    animation: guidePulse 1s ease-in-out infinite;
+}
+
+.guide-key.correct {
+    border-color: var(--success-color);
+    background: var(--success-color);
+    color: white;
+}
+
+.guide-key.incorrect {
+    border-color: var(--danger-color);
+    background: var(--danger-color);
+    color: white;
+    animation: shake 0.5s ease;
+}
+
+@keyframes guidePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.guide-note {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Exercise Feedback */
+.exercise-feedback {
+    background: var(--background-color);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 2rem;
+    border: 1px solid var(--border-color);
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.exercise-feedback p {
+    margin: 0;
+    font-weight: 500;
+}
+
+.exercise-feedback.instruction {
+    color: var(--text-secondary);
+}
+
+.exercise-feedback.correct {
+    background: var(--success-color);
+    color: white;
+    border-color: var(--success-color);
+}
+
+.exercise-feedback.incorrect {
+    background: var(--danger-color);
+    color: white;
+    border-color: var(--danger-color);
+}
+
+.exercise-feedback.complete {
+    background: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.exercise-complete {
+    text-align: center;
+}
+
+.exercise-complete h4 {
+    margin-bottom: 1rem;
+}
+
+.exercise-complete p {
+    margin: 0.5rem 0;
+}
+
+/* Exercise Controls */
+.exercise-controls {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Practice Button */
+.practice-btn {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.practice-btn:hover {
+    background: var(--secondary-color);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(67, 97, 238, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .learn-container {
+        grid-template-columns: 250px 1fr;
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .learn-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .lessons-sidebar {
+        order: 2;
+    }
+    
+    .lesson-content {
+        order: 1;
+    }
+    
+    .lessons-list {
+        display: flex;
+        gap: 0.5rem;
+        overflow-x: auto;
+        padding-bottom: 0.5rem;
+    }
+    
+    .lesson-item {
+        min-width: 150px;
+        margin-bottom: 0;
+    }
+    
+    .lesson-item span {
+        white-space: nowrap;
+    }
+    
+    .guide-key-container {
+        gap: 0.5rem;
+    }
+    
+    .guide-key {
+        width: 50px;
+        height: 70px;
+        font-size: 0.8rem;
+    }
+    
+    .exercise-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+@media (max-width: 480px) {
+    .learn-header,
+    .learn-container {
+        padding: 1rem;
+    }
+    
+    .lesson-content {
+        padding: 1rem;
+    }
+    
+    .exercise-area {
+        padding: 1rem;
+    }
+    
+    .guide-key-container {
+        gap: 0.3rem;
+    }
+    
+    .guide-key {
+        width: 40px;
+        height: 60px;
+        font-size: 0.7rem;
+    }
+    
+    .guide-note {
+        font-size: 0.7rem;
+    }
+}

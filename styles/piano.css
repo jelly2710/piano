@@ -1,0 +1,273 @@
+/* Piano Container */
+.piano-container {
+    background: var(--surface-color);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-top: 1rem;
+    box-shadow: 0 8px 32px var(--shadow-color);
+    position: relative;
+    overflow: hidden;
+}
+
+.octave-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 2rem;
+}
+
+#octave-display {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    min-width: 100px;
+    text-align: center;
+}
+
+/* Piano Keyboard */
+.piano-keyboard {
+    position: relative;
+    height: 220px;
+    background: linear-gradient(135deg, var(--surface-color), var(--background-color));
+    border-radius: 12px;
+    padding: 20px;
+    user-select: none;
+    touch-action: manipulation;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+}
+
+/* White Keys */
+.white-key {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 180px;
+    background: var(--key-white);
+    border: 1px solid var(--border-color);
+    border-radius: 0 0 8px 8px;
+    margin-right: -1px;
+    cursor: pointer;
+    transition: all 0.1s ease;
+    box-shadow: 0 4px 8px var(--shadow-color);
+    z-index: 1;
+}
+
+.white-key:hover {
+    background: var(--key-white-active);
+}
+
+.white-key.active {
+    background: linear-gradient(to bottom, var(--key-white-active), var(--key-white));
+    transform: translateY(2px);
+    box-shadow: 0 2px 4px var(--shadow-color);
+}
+
+.white-key-label {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Black Keys */
+.black-key {
+    position: absolute;
+    width: 36px;
+    height: 110px;
+    background: linear-gradient(to bottom, var(--key-black), #000000);
+    border-radius: 0 0 6px 6px;
+    cursor: pointer;
+    z-index: 2;
+    transition: all 0.1s ease;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.black-key:hover {
+    background: linear-gradient(to bottom, var(--key-black-active), #111111);
+}
+
+.black-key.active {
+    background: linear-gradient(to bottom, #111111, #000000);
+    transform: translateY(2px);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.black-key-label {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+}
+
+/* Recording Display */
+.recording-display {
+    background: var(--surface-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    border: 2px solid var(--primary-color);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { border-color: var(--primary-color); }
+    50% { border-color: var(--accent-color); }
+    100% { border-color: var(--primary-color); }
+}
+
+.recording-visualizer {
+    height: 60px;
+    background: linear-gradient(135deg, var(--background-color), var(--surface-color));
+    border-radius: 8px;
+    margin-top: 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.recording-visualizer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--primary-color) 20%, 
+        var(--accent-color) 40%,
+        transparent 60%,
+        var(--primary-color) 80%,
+        transparent 100%
+    );
+    animation: wave 2s linear infinite;
+    opacity: 0.3;
+}
+
+@keyframes wave {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+/* Metronome Controls */
+.metronome-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    background: var(--surface-color);
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+}
+
+#tempo-slider {
+    width: 120px;
+    height: 6px;
+    -webkit-appearance: none;
+    background: var(--border-color);
+    border-radius: 3px;
+    outline: none;
+}
+
+#tempo-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--primary-color);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#tempo-slider::-webkit-slider-thumb:hover {
+    background: var(--secondary-color);
+    transform: scale(1.1);
+}
+
+#tempo-display {
+    font-weight: 600;
+    color: var(--text-primary);
+    min-width: 80px;
+    text-align: center;
+}
+
+/* Guide Highlight for Learning Mode */
+.guide-highlight {
+    background: var(--warning-color) !important;
+    box-shadow: 0 0 20px var(--warning-color) !important;
+    animation: guidePulse 1s ease-in-out infinite;
+}
+
+@keyframes guidePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* Responsive Piano */
+@media (max-width: 1024px) {
+    .white-key {
+        width: 50px;
+        height: 160px;
+    }
+    
+    .black-key {
+        width: 30px;
+        height: 100px;
+    }
+}
+
+@media (max-width: 768px) {
+    .piano-keyboard {
+        height: 180px;
+    }
+    
+    .white-key {
+        width: 40px;
+        height: 140px;
+    }
+    
+    .black-key {
+        width: 24px;
+        height: 90px;
+    }
+    
+    .white-key-label,
+    .black-key-label {
+        font-size: 0.7rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .piano-container {
+        padding: 1rem;
+    }
+    
+    .piano-keyboard {
+        height: 150px;
+        padding: 10px;
+    }
+    
+    .white-key {
+        width: 32px;
+        height: 120px;
+    }
+    
+    .black-key {
+        width: 20px;
+        height: 75px;
+    }
+    
+    .key-label {
+        display: none;
+    }
+}
